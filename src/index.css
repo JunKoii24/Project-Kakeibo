@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-app: #f5f3ee;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ebe7de;
+  --border-color: rgba(17, 19, 24, 0.1);
+  --text-primary: #111318;
+  --text-secondary: #5a606d;
+  --accent-gold: #c69a55;
+}
+
+.dark {
+  --bg-app: #111318;
+  --bg-surface: #1c2028;
+  --bg-subtle: #252a35;
+  --border-color: rgba(245, 243, 238, 0.1);
+  --text-primary: #f5f3ee;
+  --text-secondary: #9aa2b1;
+  --accent-gold: #d4af72;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: "Segoe UI Variable", "Segoe UI", Inter, system-ui, sans-serif;
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 145, 155, 0.3);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 145, 155, 0.5);
+}
+
+/* FullCalendar Japanese Minimalist Styling */
+.fc {
+  --fc-border-color: var(--border-color);
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: var(--bg-subtle);
+  --fc-today-bg-color: rgba(212, 175, 114, 0.1);
+  --fc-event-border-color: transparent;
+  font-size: 0.875rem;
+}
+
+.fc .fc-toolbar-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.fc .fc-button {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.5rem;
+  box-shadow: none !important;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.fc .fc-button:hover {
+  background-color: var(--bg-subtle);
+}
+
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+  background-color: #d4af72;
+  border-color: #d4af72;
+  color: #111318;
+}
+
+.fc .fc-col-header-cell-cushion,
+.fc .fc-daygrid-day-number {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.fc .fc-list-day-cushion {
+  background-color: var(--bg-subtle) !important;
+}
