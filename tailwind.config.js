@@ -7,7 +7,7 @@ export default {
       colors: {
         obsidian: '#111318',
         'dark-surface': '#1C2028',
-        gold: '#D4AF72',
+        gold: '#81a6d5',
         ivory: '#F5F3EE',
         income: '#43B581',
         expense: '#E57373',

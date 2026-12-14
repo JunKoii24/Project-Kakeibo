@@ -93,9 +93,9 @@ export const EnvironmentEffects: React.FC<EnvironmentEffectsProps> = ({
   const lightConfig = useMemo(() => {
     if (phase === 'night') {
       return {
-        bg: '#131826',
+        bg: '#455b78',
         ambient: '#5a6b99',
-        ambientInt: 0.7,
+        ambientInt: 1.25,
         sunColor: '#9db4ff',
         sunInt: 0.75,
       };
@@ -110,9 +110,9 @@ export const EnvironmentEffects: React.FC<EnvironmentEffectsProps> = ({
       };
     }
     return {
-      bg: '#dceaf5',
+      bg: '#b8dfee',
       ambient: '#fff8ec',
-      ambientInt: 0.9,
+      ambientInt: 0.85,
       sunColor: '#fff5e0',
       sunInt: 1.35,
     };
@@ -121,13 +121,15 @@ export const EnvironmentEffects: React.FC<EnvironmentEffectsProps> = ({
   return (
     <>
       <color attach="background" args={[lightConfig.bg]} />
-      <fog attach="fog" args={[lightConfig.bg, 22, 48]} />
+      <fog attach="fog" args={[lightConfig.bg, 48, 100]} />
+      <hemisphereLight args={['#dff4ff', '#8b956b', 0.7]} />
       <ambientLight color={lightConfig.ambient} intensity={lightConfig.ambientInt} />
       <directionalLight
         position={[12, 18, 10]}
         color={lightConfig.sunColor}
         intensity={lightConfig.sunInt}
         castShadow={quality !== 'low'}
+        shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} shadow-normalBias={0.04}
         shadow-mapSize-width={quality === 'high' ? 2048 : 1024}
         shadow-mapSize-height={quality === 'high' ? 2048 : 1024}
       />
@@ -136,7 +138,7 @@ export const EnvironmentEffects: React.FC<EnvironmentEffectsProps> = ({
         <>
           <group ref={cloudsRef}>
             {[-7, 0, 6].map((x, idx) => (
-              <group key={idx} position={[x, 7 + idx * 0.6, -5 + idx * 4]}>
+              <group key={idx} position={[x, 6 + idx * 0.6, -17 - idx * 2]}>
                 <mesh>
                   <sphereGeometry args={[0.9, 8, 8]} />
                   <meshToonMaterial color={phase === 'night' ? '#3a425e' : '#ffffff'} transparent opacity={0.85} />

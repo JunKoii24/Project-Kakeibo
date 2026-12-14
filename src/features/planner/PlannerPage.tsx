@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
@@ -18,6 +19,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { Badge, Button, Input, Modal, Panel, Select } from '@/design-system/components';
+import { bentoContainerVariants, bentoItemVariants } from '@/design-system/motion';
 import { formatDateTimeVi, toLocalDateTimeInput } from '@/core/format';
 import { useAppStore } from '@/core/store';
 import type {
@@ -67,6 +69,7 @@ export const PlannerPage: React.FC = () => {
   } = useAppStore();
 
   const calendarRef = useRef<FullCalendar | null>(null);
+  const shouldReduceMotion = useReducedMotion();
   const [visibleRange, setVisibleRange] = useState<{ start: Date; end: Date }>(() => ({
     start: new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1),
     end: new Date(new Date().getFullYear(), new Date().getMonth() + 2, 0),
@@ -252,8 +255,16 @@ export const PlannerPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <motion.div
+      variants={shouldReduceMotion ? undefined : bentoContainerVariants}
+      initial={shouldReduceMotion ? false : 'hidden'}
+      animate="visible"
+      className="space-y-5"
+    >
+      <motion.div
+        variants={shouldReduceMotion ? undefined : bentoItemVariants}
+        className="flex flex-wrap items-center justify-between gap-3"
+      >
         <div>
           <h1 className="text-xl font-semibold tracking-tight">Thời gian biểu & Bài tập</h1>
           <p className="text-xs text-[var(--text-secondary)] mt-0.5">
@@ -268,9 +279,12 @@ export const PlannerPage: React.FC = () => {
             <Plus className="w-3.5 h-3.5" /> Thêm bài tập
           </Button>
         </div>
-      </div>
+      </motion.div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+      <motion.div
+        variants={shouldReduceMotion ? undefined : bentoItemVariants}
+        className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start"
+      >
         {/* Calendar */}
         <Panel className="xl:col-span-8 p-4">
           <FullCalendar
@@ -405,7 +419,7 @@ export const PlannerPage: React.FC = () => {
             </div>
           )}
         </Panel>
-      </div>
+      </motion.div>
 
       {/* Event Modal */}
       <Modal
@@ -643,6 +657,6 @@ export const PlannerPage: React.FC = () => {
           </div>
         </form>
       </Modal>
-    </div>
+    </motion.div>
   );
 };

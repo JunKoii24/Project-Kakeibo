@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { MotionConfig } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react';
 import { Sidebar } from '@/design-system/Sidebar';
 import { ToastContainer } from '@/design-system/components';
+import { EASE_OUT } from '@/design-system/motion';
 import { useAppStore } from '@/core/store';
 import { notifyUser } from '@/core/notifications';
 import { POMODORO_MODE_LABELS } from '@/features/pomodoro/logic';
@@ -25,6 +26,7 @@ export const App: React.FC = () => {
   } = useAppStore();
 
   const firedRemindersRef = useRef<Set<string>>(new Set());
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     void init();
@@ -90,7 +92,7 @@ export const App: React.FC = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="h-screen w-screen flex overflow-hidden bg-[var(--bg-app)] text-[var(--text-primary)]">
+      <div className="app-shell h-screen w-screen flex overflow-hidden bg-[var(--bg-app)] text-[var(--text-primary)]">
         <Sidebar
           activeTab={activeTab}
           onSelectTab={setActiveTab}
@@ -101,13 +103,25 @@ export const App: React.FC = () => {
           }
         />
 
-        <main className="flex-1 min-w-0 overflow-y-auto p-5">
-          {activeTab === 'overview' && <DashboardPage />}
-          {activeTab === 'finance' && <FinancePage />}
-          {activeTab === 'planner' && <PlannerPage />}
-          {/* Keep FocusCity mounted when active or hide cleanly; unmount/pause saves GPU */}
-          {activeTab === 'city' && <FocusCityPage isVisible={activeTab === 'city'} />}
-          {activeTab === 'settings' && <SettingsPage />}
+        <main className="app-content flex-1 min-w-0 overflow-y-auto p-5">
+          {activeTab === 'city' ? (
+            <FocusCityPage isVisible={activeTab === 'city'} />
+          ) : (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                transition={{ duration: shouldReduceMotion ? 0.08 : 0.18, ease: EASE_OUT }}
+              >
+                {activeTab === 'overview' && <DashboardPage />}
+                {activeTab === 'finance' && <FinancePage />}
+                {activeTab === 'planner' && <PlannerPage />}
+                {activeTab === 'settings' && <SettingsPage />}
+              </motion.div>
+            </AnimatePresence>
+          )}
         </main>
 
         <ToastContainer />

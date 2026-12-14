@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Download, FileSpreadsheet, RotateCcw, Save, ShieldCheck } from 'lucide-react';
 import { Button, Input, Panel, Select } from '@/design-system/components';
+import {
+  SegmentedControl,
+  bentoContainerVariants,
+  bentoItemVariants,
+} from '@/design-system/motion';
 import { api, isTauriRuntime } from '@/core/api';
 import { notifyUser } from '@/core/notifications';
 import { useAppStore } from '@/core/store';
@@ -8,6 +14,7 @@ import type { AppSettings, GraphicsQuality, ThemeMode, TimeOfDay } from '@/core/
 
 export const SettingsPage: React.FC = () => {
   const { settings, updateSettings, init } = useAppStore();
+  const shouldReduceMotion = useReducedMotion();
   const [form, setForm] = useState<AppSettings>(settings);
   const [saving, setSaving] = useState(false);
 
@@ -76,29 +83,35 @@ export const SettingsPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-4xl">
-      <div>
+    <motion.div
+      variants={shouldReduceMotion ? undefined : bentoContainerVariants}
+      initial={shouldReduceMotion ? false : 'hidden'}
+      animate="visible"
+      className="space-y-6 max-w-4xl"
+    >
+      <motion.div variants={shouldReduceMotion ? undefined : bentoItemVariants}>
         <h1 className="text-xl font-semibold tracking-tight">Cài đặt hệ thống</h1>
         <p className="text-xs text-[var(--text-secondary)] mt-0.5">
           Giao diện, thông số Pomodoro, đồ họa Focus City và sao lưu dữ liệu SQLite
         </p>
-      </div>
+      </motion.div>
 
       <form onSubmit={handleSave} className="space-y-5">
         <Panel className="space-y-4">
           <h2 className="text-sm font-semibold">Giao diện & Tài chính</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="text-xs text-[var(--text-secondary)]">Chủ đề hiển thị</label>
-              <Select
-                className="mt-1"
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+            <div className="space-y-1.5">
+              <label className="block text-xs text-[var(--text-secondary)]">Chủ đề hiển thị</label>
+              <SegmentedControl<ThemeMode>
+                layoutId="settings-theme-tab"
+                options={[
+                  { id: 'system', label: 'Hệ thống' },
+                  { id: 'light', label: 'Sáng' },
+                  { id: 'dark', label: 'Tối' },
+                ]}
                 value={form.theme}
-                onChange={(e) => setForm({ ...form, theme: e.target.value as ThemeMode })}
-              >
-                <option value="system">Theo hệ thống (System)</option>
-                <option value="light">Sáng (Ivory Light)</option>
-                <option value="dark">Tối (Obsidian Dark)</option>
-              </Select>
+                onChange={(theme) => setForm({ ...form, theme })}
+              />
             </div>
             <div>
               <label className="text-xs text-[var(--text-secondary)]">Số dư ban đầu (VND)</label>
@@ -297,6 +310,6 @@ export const SettingsPage: React.FC = () => {
           </Button>
         </div>
       </Panel>
-    </div>
+    </motion.div>
   );
 };

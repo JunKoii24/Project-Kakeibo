@@ -2,7 +2,7 @@
 
 ## 1. Mục tiêu sản phẩm
 **Project Kakeibo (Kogane)** là ứng dụng desktop Windows offline-first kết hợp 3 trụ cột:
-1. **Finance:** Quản lý tài chính cá nhân tối giản theo tinh thần Kakeibo (Tổng tài sản, Tiền khả dụng, Tiết kiệm, Quick Entry VND).
+1. **Finance:** Quản lý tài chính cá nhân tối giản theo tinh thần Kakeibo (Tổng tài sản, Tiền khả dụng, Tiết kiệm, Quick Entry VND, biểu đồ chi tiêu theo tháng 5 ô Liquid Glass có sóng nối đỉnh và cảnh báo đỏ tháng chi tiêu mạnh).
 2. **Planner:** Lịch biểu tương tác (FullCalendar) gắn liền Assignment Tracker và liên kết trực tiếp với Pomodoro.
 3. **Focus City:** Game xây dựng thành phố Nhật Bản 3D phong cách Anime Low-poly Cel-shaded phát triển qua **8 Chapters**, tích lũy tài nguyên từ thời gian tập trung thực tế.
 

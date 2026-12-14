@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildAssetDonutData,
+  buildMonthlyExpenseSeries,
   calculateFinanceSummary,
   isDateInPeriod,
 } from '@/features/finance/logic';
@@ -46,6 +47,41 @@ describe('Finance Domain Logic', () => {
     const slices = buildAssetDonutData(summary.availableMoney, summary.totalSavings);
     expect(slices[0].name).toBe('Chưa có số dư');
     expect(isDateInPeriod('2026-12-14', 'day', new Date('2026-12-14T08:00:00'))).toBe(true);
+  });
+
+  it('builds 6M/12M monthly expense series across year boundaries and sums only displayed columns', () => {
+    const now = new Date('2026-02-14T12:00:00');
+    const txs: Transaction[] = [
+      { id: 'old', kind: 'expense', amount: 9_000_000, categoryId: 'cat_food', date: '2025-05-01', note: 'Ngoài khung 6T', createdAt: '' },
+      { id: 'inc', kind: 'income', amount: 5_000_000, categoryId: 'cat_income_salary', date: '2025-12-10', note: 'Thu không tính chi', createdAt: '' },
+      { id: 'e1', kind: 'expense', amount: 1_200_000, categoryId: 'cat_food', date: '2025-11-15', note: '', createdAt: '' },
+      { id: 'e2', kind: 'expense', amount: 2_500_000, categoryId: 'cat_shopping', date: '2025-12-20', note: '', createdAt: '' },
+      { id: 'e3', kind: 'expense', amount: 800_000, categoryId: 'cat_living', date: '2026-02-03', note: '', createdAt: '' },
+    ];
+
+    const series6 = buildMonthlyExpenseSeries(txs, 6, now);
+    expect(series6.points).toHaveLength(6);
+    expect(series6.points[0].monthKey).toBe('2025-09');
+    expect(series6.points[5].monthKey).toBe('2026-02');
+    expect(series6.points[5].isCurrentMonth).toBe(true);
+    expect(series6.totalShownExpense).toBe(4_500_000); // excludes 2025-05 and income
+    expect(series6.averageExpense).toBe(750_000);
+    expect(series6.peakMonth?.monthKey).toBe('2025-12');
+
+    const series12 = buildMonthlyExpenseSeries(txs, 12, now);
+    expect(series12.points).toHaveLength(12);
+    expect(series12.totalShownExpense).toBe(13_500_000); // includes 2025-05
+
+    // Auto threshold: active months in 6M = [1.2M, 2.5M, 0.8M], activeAvg = 1.5M, threshold = 2.025M
+    expect(series6.warningThreshold).toBe(2_025_000);
+    expect(series6.highSpendMonths.map((m) => m.monthKey)).toEqual(['2025-12']);
+    expect(series6.points.find((p) => p.monthKey === '2025-12')?.isHighSpend).toBe(true);
+    expect(series6.points.find((p) => p.monthKey === '2025-11')?.isHighSpend).toBe(false);
+
+    // Custom threshold override flags >= 1.000.000
+    const customSeries = buildMonthlyExpenseSeries(txs, 6, now, 1_000_000);
+    expect(customSeries.isCustomThreshold).toBe(true);
+    expect(customSeries.highSpendMonths.map((m) => m.monthKey)).toEqual(['2025-11', '2025-12']);
   });
 });
 

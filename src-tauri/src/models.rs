@@ -26,7 +26,7 @@ pub struct AppSettings {
 impl Default for AppSettings {
     fn default() -> Self {
         Self {
-            theme: "system".to_string(),
+            theme: "light".to_string(),
             language: "vi".to_string(),
             initial_balance: 0,
             focus_minutes: 25,
@@ -43,7 +43,7 @@ impl Default for AppSettings {
             fps_limit: 60,
             ambient_effects_enabled: true,
             ambient_sound_enabled: false,
-            time_of_day: "auto".to_string(),
+            time_of_day: "day".to_string(),
         }
     }
 }

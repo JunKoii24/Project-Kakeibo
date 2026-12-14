@@ -1,5 +1,14 @@
 # CHANGELOG.md
 
+## [1.1.0] - 2026-12-15
+### Added & Improved
+- **Bento UI & Motion System (`src/design-system/motion.tsx`):** Nâng cấp bố cục Bento Soft Daylight / Obsidian, `<AnimatedNumber>`, `<SegmentedControl>` trượt spring, sidebar active indicator, chuyển tab & modal/toast mượt mà với `prefers-reduced-motion`.
+- **Biểu đồ chi tiêu theo tháng 5 ô Liquid Glass (`src/features/finance/MonthlyExpenseChart.tsx`):**
+  - Tổng chi 6/12 tháng hiển thị kẹp giữa hai cung cong gradient.
+  - Tháng đỉnh & đường sóng cầu vồng nối đỉnh kèm chấm đỏ nổi bật trên tháng chi tiêu mạnh.
+  - Cột pill bo tròn (xanh dương bình thường, **đỏ** cảnh báo vượt ngưỡng `1.35 × TB` hoặc ngưỡng tùy chỉnh), bấm vào cột để lọc giao dịch tháng đó.
+  - Ô cảnh báo chi tiêu mạnh & ngưỡng giới hạn tháng.
+
 ## [1.0.0] - 2026-12-14
 ### Added
 - Khởi tạo toàn bộ nền tảng Tauri 2 + React 18 + TypeScript + Rust + SQLite (WAL, foreign keys).

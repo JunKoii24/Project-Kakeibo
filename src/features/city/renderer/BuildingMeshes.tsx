@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { JapaneseHouse } from './JapaneseNeighborhood';
 import { BUILDING_MAP } from '../data/buildings';
 
 interface BuildingMeshProps {
@@ -58,6 +59,7 @@ export const BuildingMesh: React.FC<BuildingMeshProps> = ({
   const glowInt = isNight ? 0.65 : 0;
 
   const renderBody = () => {
+    if (buildingType === 'machiya_house' && previewValid === null) return <JapaneseHouse level={level}/>;
     switch (buildingType) {
       case 'road_tile':
         return (

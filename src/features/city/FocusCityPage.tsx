@@ -164,7 +164,7 @@ export const FocusCityPage: React.FC<{ isVisible: boolean }> = ({ isVisible }) =
   };
 
   return (
-    <div className="relative h-[calc(100vh-2.5rem)] min-h-[560px] rounded-xl overflow-hidden border border-[var(--border-color)] bg-obsidian">
+    <div className="city-workspace relative h-[calc(100vh-6rem)] min-h-[560px] rounded-xl overflow-hidden border border-[var(--border-color)] bg-obsidian">
       {/* 3D Viewport */}
       <div className="absolute inset-0">
         <CityScene
@@ -189,13 +189,13 @@ export const FocusCityPage: React.FC<{ isVisible: boolean }> = ({ isVisible }) =
 
       {/* Top HUD Bar */}
       <div className="pointer-events-none absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 z-10">
-        <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl bg-[var(--bg-surface)]/95 border border-[var(--border-color)] px-3.5 py-2 shadow-sm">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-color)] px-3.5 py-2 shadow-sm">
           <span className="flex items-center gap-1.5 text-xs font-mono font-semibold text-saving">
-            <Zap className="w-3.5 h-3.5" /> {cityState.energy} Energy
+            <Zap className="w-3.5 h-3.5" /> {cityState.energy} Năng lượng
           </span>
           <span className="text-[var(--border-color)]">|</span>
           <span className="flex items-center gap-1.5 text-xs font-mono font-semibold text-gold">
-            <Coins className="w-3.5 h-3.5" /> {cityState.coins} Coins
+            <Coins className="w-3.5 h-3.5" /> {cityState.coins} Xu
           </span>
           <span className="text-[var(--border-color)]">|</span>
           <span className="flex items-center gap-1.5 text-xs font-mono font-semibold text-income">
@@ -209,7 +209,7 @@ export const FocusCityPage: React.FC<{ isVisible: boolean }> = ({ isVisible }) =
 
         <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
           <Button size="sm" variant="secondary" onClick={() => setShowChapters((v) => !v)}>
-            <Trophy className="w-3.5 h-3.5 text-gold" /> Chapter
+            <Trophy className="w-3.5 h-3.5 text-gold" /> Chương
           </Button>
           <Button size="sm" variant="secondary" onClick={() => setShowMetrics((v) => !v)}>
             <BarChart3 className="w-3.5 h-3.5 text-saving" /> Chỉ số
@@ -220,7 +220,7 @@ export const FocusCityPage: React.FC<{ isVisible: boolean }> = ({ isVisible }) =
             onClick={() => setFocusModeOverlay((v) => !v)}
           >
             {focusModeOverlay ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-            Focus Mode
+            Tập trung
           </Button>
           <Button
             size="sm"
@@ -239,7 +239,7 @@ export const FocusCityPage: React.FC<{ isVisible: boolean }> = ({ isVisible }) =
         </div>
       </div>
 
-      {/* Pomodoro Compact Widget (top-right or centered in Focus Mode) */}
+      {/* Pomodoro Compact Widget (top-right or centered in Tập trung) */}
       <div
         className={`z-20 transition-all ${
           focusModeOverlay
@@ -247,7 +247,7 @@ export const FocusCityPage: React.FC<{ isVisible: boolean }> = ({ isVisible }) =
             : 'absolute top-16 right-3 w-80'
         }`}
       >
-        <Panel className="bg-[var(--bg-surface)]/95 p-4 space-y-3 shadow-lg">
+        <Panel className="bg-[var(--bg-surface)] p-4 space-y-3 shadow-lg">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold flex items-center gap-1.5">
               <Timer className="w-3.5 h-3.5 text-gold" />
@@ -348,7 +348,7 @@ export const FocusCityPage: React.FC<{ isVisible: boolean }> = ({ isVisible }) =
 
       {/* City Metrics Panel */}
       {showMetrics && (
-        <Panel className="absolute top-16 left-3 w-72 z-20 bg-[var(--bg-surface)]/95 p-4 space-y-2 shadow-lg">
+        <Panel className="absolute top-16 left-3 w-72 z-20 bg-[var(--bg-surface)] p-4 space-y-2 shadow-lg">
           <div className="text-xs font-semibold mb-1">Chỉ số thành phố Kogane</div>
           {[
             ['Dân số', metrics.population],
@@ -370,7 +370,7 @@ export const FocusCityPage: React.FC<{ isVisible: boolean }> = ({ isVisible }) =
 
       {/* Chapter Quests Panel */}
       {showChapters && (
-        <Panel className="absolute top-16 left-3 w-80 z-20 bg-[var(--bg-surface)]/95 p-4 space-y-3 shadow-lg max-h-[65vh] overflow-y-auto">
+        <Panel className="absolute top-16 left-3 w-80 z-20 bg-[var(--bg-surface)] p-4 space-y-3 shadow-lg max-h-[65vh] overflow-y-auto">
           <div>
             <div className="text-xs text-gold font-semibold">
               Chapter {currentChapterDef.chapter}/8 · {currentChapterDef.title}
@@ -428,7 +428,7 @@ export const FocusCityPage: React.FC<{ isVisible: boolean }> = ({ isVisible }) =
 
       {/* Selected Building Inspector */}
       {selectedBuilding && selectedDef && !focusModeOverlay && (
-        <Panel className="absolute bottom-36 left-3 w-72 z-20 bg-[var(--bg-surface)]/95 p-3.5 space-y-2.5 shadow-lg">
+        <Panel className="absolute bottom-36 left-3 w-72 z-20 bg-[var(--bg-surface)] p-3.5 space-y-2.5 shadow-lg">
           <div className="flex items-center justify-between">
             <div>
               <div className="text-sm font-semibold">{selectedDef.name}</div>
@@ -495,7 +495,7 @@ export const FocusCityPage: React.FC<{ isVisible: boolean }> = ({ isVisible }) =
       {/* Bottom Build Catalog */}
       {!focusModeOverlay && (
         <div className="absolute bottom-3 left-3 right-3 z-10">
-          <Panel className="bg-[var(--bg-surface)]/95 p-3 space-y-2 shadow-lg">
+          <Panel className="bg-[var(--bg-surface)] p-3 space-y-2 shadow-lg">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Hammer className="w-3.5 h-3.5 text-gold" />

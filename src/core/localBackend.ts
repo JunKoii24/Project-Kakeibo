@@ -19,7 +19,7 @@ import type {
 const STORAGE_KEY = 'kakeibo_local_db_v1';
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  theme: 'system',
+  theme: 'light',
   language: 'vi',
   initialBalance: 0,
   focusMinutes: 25,
@@ -36,7 +36,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   fpsLimit: 60,
   ambientEffectsEnabled: true,
   ambientSoundEnabled: false,
-  timeOfDay: 'auto',
+  timeOfDay: 'day',
 };
 
 const DEFAULT_CATEGORIES: Category[] = [

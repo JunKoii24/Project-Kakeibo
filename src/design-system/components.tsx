@@ -1,8 +1,11 @@
 import React from 'react';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 import { useToastStore } from '@/core/notifications';
+
+const MODAL_EASE = [0.23, 1, 0.32, 1] as const;
 
 export function cn(...inputs: (string | undefined | null | false)[]) {
   return twMerge(clsx(inputs));
@@ -35,7 +38,7 @@ export const Button: React.FC<ButtonProps> = ({
   return (
     <button
       className={cn(
-        'inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-45 disabled:pointer-events-none cursor-pointer',
+        'soft-button inline-flex items-center justify-center gap-1.5 disabled:opacity-45 disabled:pointer-events-none cursor-pointer',
         variants[variant],
         sizes[size],
         className,
@@ -47,13 +50,15 @@ export const Button: React.FC<ButtonProps> = ({
   );
 };
 
-export const Panel: React.FC<{ children: React.ReactNode; className?: string }> = ({
-  children,
-  className,
-}) => (
+export const Panel: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+  interactive?: boolean;
+}> = ({ children, className, interactive = false }) => (
   <div
     className={cn(
-      'rounded-xl bg-[var(--bg-surface)] border border-[var(--border-color)] p-5',
+      'soft-panel rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] p-5',
+      interactive && 'bento-interactive',
       className,
     )}
   >
@@ -64,7 +69,7 @@ export const Panel: React.FC<{ children: React.ReactNode; className?: string }> 
 export const Input: React.FC<React.InputHTMLAttributes<HTMLInputElement>> = ({ className, ...props }) => (
   <input
     className={cn(
-      'w-full rounded-lg bg-[var(--bg-app)] border border-[var(--border-color)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:outline-none focus:border-gold',
+      'w-full rounded-xl bg-[var(--bg-app)] border border-[var(--border-color)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:outline-none focus:border-gold transition-colors duration-150',
       className,
     )}
     {...props}
@@ -78,7 +83,7 @@ export const Select: React.FC<React.SelectHTMLAttributes<HTMLSelectElement>> = (
 }) => (
   <select
     className={cn(
-      'w-full rounded-lg bg-[var(--bg-app)] border border-[var(--border-color)] px-3 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-gold',
+      'w-full rounded-xl bg-[var(--bg-app)] border border-[var(--border-color)] px-3 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-gold transition-colors duration-150',
       className,
     )}
     {...props}
@@ -102,7 +107,7 @@ export const Badge: React.FC<{
   return (
     <span
       className={cn(
-        'inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium',
+        'inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium',
         tones[tone],
         className,
       )}
@@ -122,7 +127,10 @@ export const ProgressBar: React.FC<{
   return (
     <div className={cn('h-2 w-full rounded-full bg-[var(--bg-subtle)] overflow-hidden', className)}>
       <div
-        className={cn('h-full rounded-full transition-all duration-300', colorClass)}
+        className={cn(
+          'h-full rounded-full transition-[width] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]',
+          colorClass,
+        )}
         style={{ width: `${pct}%` }}
       />
     </div>
@@ -136,57 +144,78 @@ export const Modal: React.FC<{
   children: React.ReactNode;
   maxWidth?: string;
 }> = ({ open, onClose, title, children, maxWidth = 'max-w-lg' }) => {
-  if (!open) return null;
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div
-        className={cn(
-          'w-full rounded-xl bg-[var(--bg-surface)] border border-[var(--border-color)] shadow-xl overflow-hidden',
-          maxWidth,
-        )}
-      >
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--border-color)]">
-          <h3 className="text-base font-semibold">{title}</h3>
-          <button
-            onClick={onClose}
-            className="p-1 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0.08 : 0.18, ease: MODAL_EASE }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+        >
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 4 }}
+            transition={{ duration: shouldReduceMotion ? 0.08 : 0.22, ease: MODAL_EASE }}
+            className={cn(
+              'w-full rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] shadow-xl overflow-hidden',
+              maxWidth,
+            )}
           >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-        <div className="p-5 max-h-[80vh] overflow-y-auto">{children}</div>
-      </div>
-    </div>
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--border-color)]">
+              <h3 className="text-base font-semibold">{title}</h3>
+              <button
+                onClick={onClose}
+                className="p-1 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] cursor-pointer transition-colors duration-150"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-5 max-h-[80vh] overflow-y-auto">{children}</div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 
 export const ToastContainer: React.FC = () => {
   const { toasts, dismiss } = useToastStore();
-  if (toasts.length === 0) return null;
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <div className="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-sm">
-      {toasts.map((t) => (
-        <div
-          key={t.id}
-          className="flex items-start gap-3 rounded-xl bg-[var(--bg-surface)] border border-gold/40 px-4 py-3 shadow-lg"
-        >
-          <div className="flex-1 min-w-0">
-            <div className="text-sm font-medium">{t.title}</div>
-            {t.body && <div className="text-xs text-[var(--text-secondary)] mt-0.5">{t.body}</div>}
-          </div>
-          <button
-            onClick={() => dismiss(t.id)}
-            className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+    <div className="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-sm pointer-events-none">
+      <AnimatePresence mode="popLayout">
+        {toasts.map((t) => (
+          <motion.div
+            key={t.id}
+            layout={!shouldReduceMotion}
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.96 }}
+            transition={{ duration: shouldReduceMotion ? 0.08 : 0.22, ease: MODAL_EASE }}
+            className="pointer-events-auto flex items-start gap-3 rounded-xl bg-[var(--bg-surface)] border border-gold/40 px-4 py-3 shadow-lg"
           >
-            <X className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      ))}
+            <div className="flex-1 min-w-0">
+              <div className="text-sm font-medium">{t.title}</div>
+              {t.body && <div className="text-xs text-[var(--text-secondary)] mt-0.5">{t.body}</div>}
+            </div>
+            <button
+              onClick={() => dismiss(t.id)}
+              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer transition-colors duration-150"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </motion.div>
+        ))}
+      </AnimatePresence>
     </div>
   );
 };

@@ -5,6 +5,7 @@ import type { CityBuilding, GraphicsQuality, TimeOfDay } from '@/core/types';
 import { BUILDING_MAP } from '../data/buildings';
 import { canPlaceBuilding, CITY_GRID_SIZE, getOrientedFootprint } from '../logic';
 import { BuildingMesh } from './BuildingMeshes';
+import { JapaneseNeighborhood } from './JapaneseNeighborhood';
 import { EnvironmentEffects } from './EnvironmentEffects';
 
 interface CitySceneProps {
@@ -117,7 +118,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
       frameloop={frameloop}
       gl={{ antialias: graphicsQuality !== 'low', powerPreference: 'default' }}
     >
-      <OrthographicCamera makeDefault position={[14, 14, 14]} zoom={42} near={0.1} far={100} />
+      <OrthographicCamera makeDefault position={[18, 13, 20]} zoom={29} near={0.1} far={100} />
       <OrbitControls
         enableDamping
         dampingFactor={0.08}
@@ -135,6 +136,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
         paused={paused}
       />
 
+      <JapaneseNeighborhood />
       {/* Base Terrain Island */}
       <group>
         <mesh
@@ -145,13 +147,13 @@ export const CityScene: React.FC<CitySceneProps> = ({
           onClick={handleGroundClick}
         >
           <boxGeometry args={[CITY_GRID_SIZE, 0.5, CITY_GRID_SIZE]} />
-          <meshToonMaterial color={phase === 'night' ? '#4d6b53' : '#9ed498'} />
+          <meshToonMaterial color={phase === 'night' ? '#4d6b53' : '#bed29e'} />
         </mesh>
         <mesh position={[0, -0.65, 0]}>
           <boxGeometry args={[CITY_GRID_SIZE + 0.3, 0.3, CITY_GRID_SIZE + 0.3]} />
           <meshToonMaterial color="#7b6552" />
         </mesh>
-        <gridHelper args={[CITY_GRID_SIZE, CITY_GRID_SIZE, '#ffffff40', '#ffffff22']} position={[0, 0.005, 0]} />
+        {activePlacementDef && <gridHelper args={[CITY_GRID_SIZE, CITY_GRID_SIZE, '#8fa587', '#a2b395']} position={[0, 0.005, 0]} />}
       </group>
 
       {/* Placed Buildings */}
